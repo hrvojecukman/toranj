@@ -656,11 +656,13 @@ class Pane {
       const run = t?.state === "running" ? runningTool(shown) : undefined;
       work.hidden = !status && t?.state !== "running";
       if (!work.hidden) {
-        const key = `${status}|${run?.id}|${run?.at ? since(run.at) : ""}`;
+        const key = `${t?.state}|${status}|${run?.id}|${run?.at ? since(run.at) : ""}`;
         if (work.dataset.key !== key) {
           work.dataset.key = key;
           work.dataset.id = run?.id ?? "";
           work.classList.toggle("busy", t?.state === "running");
+          // Claude finished ("Brewed for 23m 58s"): the line turns green.
+          work.classList.toggle("done", t?.state !== "running");
           work.innerHTML = `<i class="st ${t?.state === "running" ? "running" : "idle"}"></i><span class="cw-status"></span><button type="button" class="cw-tool link" hidden></button><kbd>esc</kbd>`;
           work.querySelector(".cw-status")!.textContent = status || (run ? "" : t?.detail || "Thinking…");
           const tb = work.querySelector<HTMLButtonElement>(".cw-tool")!;

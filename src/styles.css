@@ -686,6 +686,7 @@ body.resizing-r, body.resizing-r * { cursor: row-resize !important; user-select:
 /* The terminal's own lines around Claude's input box, shown in the chat. */
 .chat-work .cw-status { flex: 0 1 auto; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-work.busy .cw-status { color: #e07a5f; }
+.chat-work.done .cw-status { color: var(--done); }
 .chat-work .cw-tool { flex: 0 1 auto; min-width: 0; border: 0; background: none; padding: 0; color: var(--mute); font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .chat-work .cw-status:not(:empty) + .cw-tool::before { content: "· "; }
 .chat-work .cw-tool:hover { color: var(--fg); text-decoration: underline; }

@@ -243,6 +243,7 @@ details.alt p { margin: 4px 0; }
 .chat .tcall + .tcall { margin-top: -8px; }
 /* Claude Code's own lines in the chat: status, what's under its input, dialogs. */
 .working span.busy { color: #e07a5f; }
+.working span.done { color: var(--done); }
 .cfoot { font: 11px/1.5 var(--mono); color: var(--mute); max-height: 8.5em; overflow: auto; padding: 0 4px; }
 .cf-line { white-space: pre; overflow: hidden; text-overflow: ellipsis; min-height: 1.5em; }
 .cf-line.split { display: flex; gap: 10px; }

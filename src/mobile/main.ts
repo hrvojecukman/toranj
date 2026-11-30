@@ -870,7 +870,7 @@ function termView(name: string) {
     working.dataset.id = run?.id ?? "";
     // Claude's own status line ("Catapulting… 4m 30s"), and the tool call running now.
     working.replaceChildren(h("i", { class: `st ${busy ? "running" : "idle"}` }),
-      h("span", { class: busy ? "busy" : "" }, status || (run ? `${run.tool}: ${run.text}` : tab?.detail || "Thinking…")),
+      h("span", { class: busy ? "busy" : "done" }, status || (run ? `${run.tool}: ${run.text}` : tab?.detail || "Thinking…")),
       h("small", {}, run?.at ? since(run.at) : ""));
   };
   working.addEventListener("click", () => {
