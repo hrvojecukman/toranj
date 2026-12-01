@@ -478,7 +478,7 @@ class Pane {
     const input = box.querySelector<HTMLTextAreaElement>(".chat-in")!;
     const sendBtn = box.querySelector<HTMLButtonElement>(".chat-send")!;
     const copy = (text: string, what: string) => {
-      navigator.clipboard.writeText(text).then(() => this.copied(what), () => this.copied("Couldn’t copy"));
+      invoke("copy_text", { text }).catch(() => navigator.clipboard.writeText(text)).then(() => this.copied(what), () => this.copied("Couldn’t copy"));
     };
 
     // A click anywhere in the chat goes to the message box, like a click in

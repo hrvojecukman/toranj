@@ -18,6 +18,26 @@ mod workspaces;
 use tauri::ipc::{Channel, InvokeResponseBody};
 use tauri::{Manager, State};
 
+/// Puts text on the Mac's clipboard. The web view's clipboard refuses a write
+/// when the click didn't count as the user's (another pane or window had
+/// focus), which showed "Couldn't copy" now and then.
+#[tauri::command]
+async fn copy_text(text: String) -> Result<(), String> {
+    use std::io::Write;
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut c = std::process::Command::new("/usr/bin/pbcopy")
+            .env("LANG", "en_US.UTF-8")
+            .stdin(std::process::Stdio::piped())
+            .spawn()
+            .map_err(|e| e.to_string())?;
+        c.stdin.take().ok_or("no stdin")?.write_all(text.as_bytes()).map_err(|e| e.to_string())?;
+        let st = c.wait().map_err(|e| e.to_string())?;
+        if st.success() { Ok(()) } else { Err(format!("pbcopy: {st}")) }
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 async fn list_projects() -> Vec<projects::Project> {
     projects::scan()
@@ -422,6 +442,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            copy_text,
             list_projects,
             snapshot,
             create_tab,
